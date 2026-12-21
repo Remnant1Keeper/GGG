@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07090d" />
+  <title>Циклы в Python — Flowchart Builder · интерактивная теория</title>
+  <meta name="description" content="Последовательный урок о циклах Python: for, range, трассировка, while, управление повторением, вложенные циклы и отладка." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="./css/theory.css" />
+</head>
+<body>
+  <div id="bg" aria-hidden="true"><i class="grid"></i><i class="glow"></i></div>
+  <div id="mark" aria-hidden="true"></div>
+  <div id="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div id="progress"><i></i></div>
+
+  <header class="topbar">
+    <a class="brand" href="#intro" aria-label="В начало">
+      <img src="./assets/mark.svg" alt="" width="26" height="26" />
+      <span>FLOWCHART BUILDER<small>PYTHON · ОСНОВЫ АЛГОРИТМОВ</small></span>
+    </a>
+    <div class="ctx" aria-live="polite"><span class="live"></span><span id="ctx-ch">СТАРТ</span><span id="ctx-n">01 / 01</span></div>
+    <nav id="nav" aria-label="Главы"></nav>
+  </header>
+
+  <div id="stage" aria-hidden="true"></div>
+  <div id="stagecap"><span id="cap-chapter"></span><b id="cap-text"></b></div>
+  <div id="scenedock" aria-label="Навигация по сценам">
+    <button type="button" id="prev-scene" aria-label="Предыдущая сцена" title="Предыдущая сцена · ↑"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" id="next-scene" aria-label="Следующая сцена" title="Следующая сцена · ↓"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 10l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+
+  <main id="article">
+    <section class="chapter" id="intro" data-mark="00" data-title="Старт">
+      <div class="beat hero" data-beat="hero" data-hold="0.1">
+        <div class="card hero-card">
+          <div class="kicker">ТЕОРИЯ · PYTHON · ЦИКЛЫ</div>
+          <h1>Повторение<br><em>по правилу.</em></h1>
+          <p class="lead">Цикл нужен, когда программе требуется выполнить действие несколько раз. В этом уроке разберём, как Python выбирает следующий шаг, что происходит внутри итерации и откуда берётся момент завершения.</p>
+          <div class="def"><b>К концу урока ты сможешь:</b> объяснить работу <code>for</code> и <code>while</code>, предсказывать результат короткого цикла, находить ошибки границ и обновления состояния.</div>
+          <p class="dim">Сначала вспомним последовательность команд и переменную, затем соберём модель цикла, проследим выполнение, изменим пример и проверим перенос идеи на новую задачу.</p>
+          <div class="hint"><span class="mouse"></span><span>ПРОКРУЧИВАЙ ПОСТЕПЕННО<br><kbd>↑</kbd> <kbd>↓</kbd> — ПЕРЕХОД МЕЖДУ СЦЕНАМИ</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="warmup" data-mark="01" data-title="Повторим">
+      <div class="beat" data-beat="warmup">
+        <div class="card">
+          <div class="kicker">ПЕРЕД НОВОЙ ТЕМОЙ · АКТИВИРУЕМ ПРЕДЫДУЩИЕ ЗНАНИЯ</div>
+          <h2>Что уже делает программа без циклов?</h2>
+          <p>Команды выполняются последовательно. Переменная хранит значение, а условие позволяет выбрать ветвь выполнения.</p>
+          <p>Цикл добавляет к этой модели ещё одну возможность: <b>вернуться к блоку команд и выполнить его повторно</b>.</p>
+          <details class="reveal"><summary>Коротко вспомнить</summary><p><code>value = 3</code> связывает имя со значением; <code>if value &gt; 0:</code> проверяет условие; отступ показывает, какая команда относится к ветви.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="start" data-mark="02" data-title="Задача">
+      <div class="beat" data-beat="naive">
+        <div class="card">
+          <div class="kicker">01 · ПРОБЛЕМА</div>
+          <h2>Как вывести все числа от 1 до 100?</h2>
+          <p>Можно написать отдельный <code>print()</code> для каждого числа. Но тогда программа будет состоять из множества почти одинаковых команд.</p>
+          <p><b>Вопрос:</b> что в этих командах меняется, а что остаётся одинаковым?</p>
+          <details class="reveal"><summary>Показать наблюдение</summary><p>Меняется только выводимое число. Действие <code>print(...)</code> остаётся тем же. Значит, можно описать повторяемое действие один раз, а изменяющиеся значения получать по правилу.</p></details>
+        </div>
+      </div>
+      <div class="beat" data-beat="loopcode">
+        <div class="card">
+          <div class="kicker">ОТ ПОВТОРЯЮЩИХСЯ КОМАНД К ПРАВИЛУ</div>
+          <h2>Описываем действие один раз.</h2>
+          <p>Цикл отделяет <b>то, что нужно сделать</b>, от <b>правила, сколько раз и с какими данными это повторять</b>.</p>
+          <p>Это не только сокращает запись. В коде появляется явная структура повторения, которую можно анализировать и изменять.</p>
+        </div>
+      </div>
+      <div class="beat" data-beat="defn">
+        <div class="card">
+          <div class="kicker">КЛЮЧЕВЫЕ ПОНЯТИЯ</div>
+          <div class="def"><b>Цикл</b> — конструкция управления, которая организует повторное выполнение блока команд.</div>
+          <p><b>Тело цикла</b> — команды, которые повторяются. <b>Итерация</b> — один проход тела цикла.</p>
+          <p class="dim">Не путай итерацию с циклом целиком: цикл может включать много итераций.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="model" data-mark="03" data-title="Модель">
+      <div class="beat" data-beat="model" data-i="0">
+        <div class="card">
+          <div class="kicker">02 · МЕНТАЛЬНАЯ МОДЕЛЬ</div>
+          <h2>Сначала отделим действие от данных.</h2>
+          <p>Представим задачу: для каждого значения из набора вывести его на экран.</p>
+          <p><b>Тело цикла</b> отвечает на вопрос «что сделать?». Пока неважно, откуда берутся значения — сначала выделим повторяемую команду.</p>
+        </div>
+      </div>
+      <div class="beat" data-beat="model" data-i="1">
+        <div class="card">
+          <div class="kicker">ИСТОЧНИК</div>
+          <h2>Циклу нужен следующий элемент.</h2>
+          <p>В <code>for</code> Python получает элементы из итерируемого объекта по одному. Источником может быть список, строка, кортеж или объект <code>range</code>.</p>
+          <p>Источник определяет, какие значения доступны и в каком порядке они будут обработаны.</p>
+        </div>
+      </div>
+      <div class="beat" data-beat="model" data-i="2">
+        <div class="card">
+          <div class="kicker">ПЕРЕМЕННАЯ ЦИКЛА</div>
+          <h2>Очередной элемент связывается с именем.</h2>
+          <p>На каждой итерации переменная цикла получает очередной элемент. Затем выполняется тело с этим значением.</p>
+          <p class="dim">Переменная не «считает сама по себе»: в примере она принимает элементы источника.</p>
+        </div>
+      </div>
+      <div class="steps" data-beat="model" data-from="3" data-count="3"></div>
+      <div class="beat" data-beat="model" data-i="6">
+        <div class="card">
+          <div class="kicker">ЗАВЕРШЕНИЕ</div>
+          <h2>Когда источник исчерпан, цикл заканчивается.</h2>
+          <p>Если следующего элемента нет, Python не запускает тело снова и продолжает выполнение с команды после цикла.</p>
+          <p><b>Модель <code>for</code>:</b> взять следующий элемент → присвоить переменной → выполнить тело → повторить, пока элементы есть.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="for" data-mark="04" data-title="for">
+      <div class="beat" data-beat="forhead" data-i="0">
+        <div class="card">
+          <div class="kicker">03 · СИНТАКСИС FOR</div>
+          <h2>Читаем конструкцию слева направо.</h2>
+          <p>В заголовке <code>for</code> указаны переменная цикла и источник элементов. После двоеточия начинается тело — команды с отступом.</p>
+          <p class="dim">Дальше разберём части конструкции по отдельности.</p>
+        </div>
+      </div>
+      <div class="beat" data-beat="forhead" data-i="1"><div class="card"><div class="kicker">КЛЮЧЕВОЕ СЛОВО</div><h3><code>for</code></h3><p>Начинает конструкцию перебора. Python будет получать элементы из источника по одному.</p></div></div>
+      <div class="beat" data-beat="forhead" data-i="2"><div class="card"><div class="kicker">ПЕРЕМЕННАЯ</div><h3><code>name</code></h3><p>Имя, которому на текущей итерации соответствует очередной элемент. На следующей итерации значение может измениться.</p></div></div>
+      <div class="beat" data-beat="forhead" data-i="3"><div class="card"><div class="kicker">ИСТОЧНИК</div><h3><code>in names</code></h3><p><code>in</code> связывает переменную с перебираемым объектом. В примере <code>names</code> — источник, содержащий элементы.</p></div></div>
+      <div class="beat" data-beat="forhead" data-i="4"><div class="card"><div class="kicker">ТЕЛО И ОТСТУП</div><h3><code>:</code> и блок команд</h3><p>Двоеточие завершает заголовок. Команды с отступом образуют тело цикла и выполняются на каждой итерации.</p></div></div>
+
+      <div class="beat" data-beat="letters" data-i="0">
+        <div class="card">
+          <div class="kicker">ПЕРЕБИРАЕМ НЕ ТОЛЬКО ЧИСЛА</div>
+          <h2>Строка тоже является последовательностью.</h2>
+          <p>Если источник — строка <code>"код"</code>, переменная цикла последовательно получает символы <code>"к"</code>, <code>"о"</code> и <code>"д"</code>.</p>
+        </div>
+      </div>
+      <div class="steps" data-beat="letters" data-from="1" data-count="4"></div>
+      <div class="beat" data-beat="enumerate" data-i="0">
+        <div class="card"><div class="kicker">КОГДА НУЖЕН ИНДЕКС</div><h2><code>enumerate()</code> даёт индекс и значение.</h2><p>Если вместе с элементом нужен его порядковый индекс, используй <code>enumerate()</code>. Это избавляет от необходимости вручную поддерживать отдельный счётчик.</p></div>
+      </div>
+      <div class="beat" data-beat="enumerate" data-i="1">
+        <div class="card"><div class="kicker">ПАРА ДАННЫХ</div><p>Для списка <code>["red", "blue"]</code> перебор через <code>enumerate()</code> даёт пары <code>(0, "red")</code> и <code>(1, "blue")</code>.</p></div>
+      </div>
+      <div class="beat" data-beat="zip" data-i="0">
+        <div class="card"><div class="kicker">ДВА ИСТОЧНИКА</div><h2><code>zip()</code> объединяет элементы по позициям.</h2><p>Когда нужно обрабатывать связанные последовательности парами, можно использовать <code>zip(names, roles)</code>.</p></div>
+      </div>
+      <div class="beat" data-beat="zip" data-i="1">
+        <div class="card"><div class="kicker">ВАЖНАЯ ГРАНИЦА</div><p><code>zip()</code> прекращает выдавать пары, когда заканчивается самая короткая из последовательностей. Лишние элементы более длинного источника не образуют пару.</p></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="range" data-mark="05" data-title="range()">
+      <div class="beat" data-beat="rangeparams">
+        <div class="card">
+          <div class="kicker">04 · ДИАПАЗОН ЧИСЕЛ</div>
+          <h2><code>range()</code> задаёт правило получения целых чисел.</h2>
+          <p>Форма записи: <code>range(start, stop, step)</code>. <code>start</code> — начало, <code>stop</code> — граница, которая не включается, <code>step</code> — изменение между соседними значениями.</p>
+          <p>Если аргументы не указаны, <code>start</code> по умолчанию равен 0, а <code>step</code> — 1.</p>
+        </div>
+      </div>
+      <div class="beat" data-beat="rangeex" data-i="0"><div class="card"><div class="kicker">ПРИМЕР 1</div><h3><code>range(5)</code></h3><p>Получаем 0, 1, 2, 3, 4. Начало принято равным нулю, а 5 — исключённая правая граница.</p></div></div>
+      <div class="beat" data-beat="rangeex" data-i="1"><div class="card"><div class="kicker">ПРИМЕР 2</div><h3><code>range(2, 6)</code></h3><p>Получаем 2, 3, 4, 5. Число 6 не входит в диапазон.</p></div></div>
+      <div class="beat" data-beat="rangeex" data-i="2"><div class="card"><div class="kicker">ПРИМЕР 3</div><h3><code>range(10, 0, -2)</code></h3><p>Получаем 10, 8, 6, 4, 2. Отрицательный шаг уменьшает значение.</p></div></div>
+      <div class="beat tall" data-beat="rangelab">
+        <div class="card lab">
+          <div class="kicker">УПРАВЛЯЕМАЯ ПРАКТИКА · ИЗМЕНИ ПАРАМЕТРЫ</div>
+          <h2>Предскажи диапазон — затем проверь.</h2>
+          <p>Меняй начало, границу и шаг. Визуализация покажет, какие значения будут получены и почему диапазон может оказаться пустым.</p>
+          <div class="fields">
+            <label>START<input id="range-start" type="number" value="1" step="1" /></label>
+            <label>STOP<input id="range-stop" type="number" value="6" step="1" /></label>
+            <label>STEP<input id="range-step" type="number" value="1" step="1" /></label>
+          </div>
+          <div class="presets">
+            <button type="button" data-range="ascending">Вверх</button>
+            <button type="button" data-range="descending">Вниз</button>
+            <button type="button" data-range="same">Одинаковые границы</button>
+            <button type="button" data-range="empty">Шаг не туда</button>
+            <button type="button" id="range-reset" class="ghost">Сбросить</button>
+          </div>
+          <div class="msg" id="range-message" aria-live="polite"></div>
+          <div class="hint-box" id="range-hint"></div>
+        </div>
+      </div>
+      <div class="beat" data-beat="rangeobj">
+        <div class="card">
+          <div class="kicker">НЕ ПУТАЙ ОБЪЕКТ И СПИСОК</div>
+          <h2><code>range()</code> хранит правило, а не готовый список.</h2>
+          <p>Сам объект диапазона не является списком со всеми заранее записанными элементами. Если для демонстрации нужен именно список значений, можно использовать <code>list(range(5))</code>.</p>
+          <p class="dim">Аргументы <code>range()</code> должны быть целыми числами, а шаг не может быть равен нулю.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="trace" data-mark="06" data-title="Трассировка">
+      <div class="beat" data-beat="trace" data-i="0">
+        <div class="card">
+          <div class="kicker">05 · РАЗОБРАННЫЙ ПРИМЕР</div>
+          <h2>Сначала предскажи вывод.</h2>
+          <p>Перед запуском прочитай код и реши, какие числа появятся в консоли. Не торопись: правая граница <code>range(1, 6)</code> не включается.</p>
+          <div class="question"><b>Какой будет результат?</b>
+            <div class="choice-list">
+              <button type="button" class="choice" data-answer="a">1, 2, 3, 4, 5, 6</button>
+              <button type="button" class="choice" data-answer="b">1, 2, 3, 4, 5</button>
+              <button type="button" class="choice" data-answer="c">0, 1, 2, 3, 4, 5</button>
+            </div>
+            <p class="feedback" id="prediction-feedback" aria-live="polite">Выбери вариант, чтобы получить объяснение.</p>
+          </div>
+          <p class="dim">После прогноза прокрути дальше и проследи каждую итерацию.</p>
+        </div>
+      </div>
+      <div class="steps" data-beat="trace" data-from="1" data-count="6"></div>
+    </section>
+
+    <section class="chapter" id="while" data-mark="07" data-title="while">
+      <div class="beat" data-beat="while" data-i="0">
+        <div class="card">
+          <div class="kicker">06 · ЦИКЛ WHILE</div>
+          <h2>Повторяем, пока условие истинно.</h2>
+          <p><code>while</code> подходит, когда число повторений заранее не задано и продолжение зависит от текущего состояния.</p>
+          <p>В примере заряд увеличивается на 25, пока не достигнет 100. Следи за порядком: проверка условия → тело → новая проверка.</p>
+        </div>
+      </div>
+      <div class="steps" data-beat="while" data-from="1" data-count="6"></div>
+      <div class="beat" data-beat="whilestate">
+        <div class="card">
+          <div class="kicker">УСЛОВИЕ И ОБНОВЛЕНИЕ</div>
+          <h2>Изменение состояния должно влиять на следующую проверку.</h2>
+          <p>Если <code>battery</code> не меняется, условие <code>battery &lt; 100</code> при исходном нуле остаётся истинным. Цикл не приближается к завершению.</p>
+          <p>Обновление <code>battery += 25</code> меняет состояние. Поэтому после нескольких итераций условие становится ложным.</p>
+          <div class="def"><b>Проверяй три вещи:</b> начальное значение, условие продолжения и изменение состояния внутри тела.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="control" data-mark="08" data-title="Управление">
+      <div class="beat" data-beat="control" data-i="0">
+        <div class="card">
+          <div class="kicker">07 · ИЗМЕНЕНИЕ ХОДА ЦИКЛА</div>
+          <h2>Не каждая итерация обязана доходить до конца тела.</h2>
+          <p><code>continue</code> пропускает оставшуюся часть текущей итерации и переходит к следующей. <code>break</code> завершает ближайший цикл.</p>
+          <p>Сравним их на одной последовательности.</p>
+        </div>
+      </div>
+      <div class="beat" data-beat="control" data-i="1"><div class="card"><div class="kicker">CONTINUE</div><p>Когда <code>n == 3</code>, <code>continue</code> пропускает оставшуюся часть тела. Значение 3 не попадает в вывод, но цикл продолжается со следующего элемента.</p></div></div>
+      <div class="beat" data-beat="control" data-i="2"><div class="card"><div class="kicker">BREAK</div><p>Когда <code>n == 5</code>, <code>break</code> немедленно завершает ближайший цикл. Значения 5 и 6 уже не обрабатываются.</p></div></div>
+      <div class="beat" data-beat="control" data-i="3"><div class="card"><div class="kicker">ELSE У ЦИКЛА</div><h2><code>else</code> связан с обычным завершением.</h2><p>Блок <code>else</code> после цикла выполняется, если цикл завершился обычным образом — без <code>break</code>. Это не то же самое, что <code>else</code> у условного оператора.</p></div></div>
+    </section>
+
+    <section class="chapter" id="nested" data-mark="09" data-title="Вложенность">
+      <div class="beat" data-beat="nested" data-i="0">
+        <div class="card">
+          <div class="kicker">08 · ВЛОЖЕННЫЕ ЦИКЛЫ</div>
+          <h2>Внутренний цикл полностью проходит для каждой итерации внешнего.</h2>
+          <p>Представим таблицу из трёх строк и четырёх столбцов. Внешний цикл выбирает строку, внутренний — по очереди каждый столбец этой строки.</p>
+          <p class="dim">Следи за текущей парой координат: она показывает, какая ячейка обрабатывается сейчас.</p>
+        </div>
+      </div>
+      <div class="steps" data-beat="nested" data-from="1" data-count="13"></div>
+      <div class="beat" data-beat="insight">
+        <div class="card">
+          <div class="kicker">ПОДСЧЁТ ПОВТОРЕНИЙ</div>
+          <h2>3 строки × 4 столбца = 12 выполнений тела.</h2>
+          <p>Для каждой из трёх итераций внешнего цикла внутренний цикл выполняет четыре итерации. Всего получается <b>3 × 4 = 12</b>.</p>
+          <p>Это работает, потому что внутренний цикл запускается заново при переходе внешнего к следующей строке.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="debug" data-mark="10" data-title="Отладка">
+      <div class="beat" data-beat="bug" data-i="0"><div class="card"><div class="kicker">09 · ОТЛАДКА · ГРАНИЦА</div><h2>Почему число 5 не появилось?</h2><p><code>range(1, 5)</code> выдаёт 1, 2, 3 и 4. Правая граница 5 не входит. Сначала сравни ожидаемый и фактический вывод, затем исправляй только причину.</p></div></div>
+      <div class="beat" data-beat="bug" data-i="1"><div class="card"><p>Чтобы включить 5, нужно передать в <code>range()</code> границу 6: <code>range(1, 6)</code>.</p></div></div>
+      <div class="beat" data-beat="bug" data-i="2"><div class="card"><div class="kicker">НАПРАВЛЕНИЕ ШАГА</div><h2>Почему обратный диапазон пуст?</h2><p><code>range(5, 1)</code> использует положительный шаг по умолчанию. Но для движения от 5 к 1 нужен отрицательный шаг.</p></div></div>
+      <div class="beat" data-beat="bug" data-i="3"><div class="card"><p>Исправление: <code>range(5, 0, -1)</code>. После каждого значения шаг уменьшает число на единицу.</p></div></div>
+      <div class="beat" data-beat="bug" data-i="4"><div class="card"><div class="kicker">WHILE · СОСТОЯНИЕ</div><h2>Почему условие не становится ложным?</h2><p>Если <code>count</code> не меняется внутри цикла, повторная проверка получает прежнее значение. У программы нет шага, который приближает её к завершению.</p></div></div>
+      <div class="beat" data-beat="bug" data-i="5"><div class="card"><p>Добавь обновление <code>count += 1</code>. Затем снова проследи значения и убедись, что условие в итоге станет ложным.</p></div></div>
+      <div class="beat" data-beat="bug" data-i="6"><div class="card"><div class="kicker">ОТСТУП</div><h2>Почему команда выполнилась один раз?</h2><p>Команда без отступа находится после цикла, а не в его теле. Поэтому она выполняется один раз после завершения перебора.</p></div></div>
+      <div class="beat" data-beat="bug" data-i="7"><div class="card"><p>Проверь структуру отступов: команда, которая должна повторяться, должна входить в тело цикла.</p></div></div>
+    </section>
+
+    <section class="chapter" id="practice" data-mark="11" data-title="Самостоятельно">
+      <div class="beat" data-beat="practice" data-i="0">
+        <div class="card">
+          <div class="kicker">10 · САМОСТОЯТЕЛЬНАЯ ПРАКТИКА</div>
+          <h2>Задача: найти сумму чётных чисел от 2 до 10.</h2>
+          <p>Напиши цикл, который перебирает 2, 4, 6, 8, 10 и накапливает сумму в переменной <code>total</code>.</p>
+          <p><b>До просмотра подсказки:</b> определи начальное значение суммы, границу <code>range()</code> и шаг. Затем попробуй мысленно выполнить две первые итерации.</p>
+        </div>
+      </div>
+      <div class="beat" data-beat="practice" data-i="1">
+        <div class="card">
+          <div class="kicker">ПОДСКАЗКА · НЕ ГОТОВОЕ РЕШЕНИЕ</div>
+          <h2>Раздели задачу на три решения.</h2>
+          <p>1. Сумма начинается с нуля: <code>total = 0</code>.</p>
+          <p>2. Диапазон должен включать 10, поэтому правая граница будет 11, шаг — 2.</p>
+          <p>3. В теле цикла прибавляй текущее число к накопленной сумме.</p>
+        </div>
+      </div>
+      <div class="beat" data-beat="practice" data-i="2">
+        <div class="card">
+          <div class="kicker">СВЕРЬ СВОЮ МОДЕЛЬ</div>
+          <p>После каждого прохода сумма должна меняться: 2 → 6 → 12 → 20 → 30. Если получилось иначе, проверь начальное значение и место обновления.</p>
+          <details class="reveal"><summary>Открыть один из вариантов решения</summary><pre class="code-sample"><code>total = 0
+for number in range(2, 11, 2):
+    total += number
+print(total)</code></pre><p>Результат: <b>30</b>. Важно не запоминать этот фрагмент, а уметь объяснить роль каждой строки.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="synth" data-mark="12" data-title="Связь моделей">
+      <div class="beat" data-beat="synth" data-i="0"><div class="card"><div class="kicker">11 · ТРИ ПРЕДСТАВЛЕНИЯ</div><h2>Код показывает инструкции.</h2><p>Исходный код записывает конкретную реализацию алгоритма: источник, переменную цикла и повторяемое тело.</p></div></div>
+      <div class="beat" data-beat="synth" data-i="1"><div class="card"><p><b>Блок-схема</b> показывает поток управления: получить элемент → выполнить тело → вернуться за следующим или завершить цикл.</p></div></div>
+      <div class="beat" data-beat="synth" data-i="2"><div class="card"><p><b>Трассировка</b> показывает конкретное состояние выполнения: текущую итерацию, значения переменных и уже полученный вывод. Это связанные, но не взаимозаменяемые представления.</p></div></div>
+      <div class="beat tall" data-beat="finale">
+        <div class="card">
+          <div class="kicker">ИТОГ УРОКА</div>
+          <h2>Понимать цикл — значит объяснять и повторение, и завершение.</h2>
+          <p>Для <code>for</code> проследи источник и очередной элемент. Для <code>while</code> — условие и изменение состояния. Для вложенных циклов — сколько раз внутренний цикл проходит для каждой итерации внешнего.</p>
+          <div class="def"><b>Главная проверка:</b> можешь ли ты предсказать вывод до запуска и объяснить каждое изменение?</div>
+          <details class="reveal"><summary>Вспомни без подсказки</summary>
+            <ol><li>Что считается одной итерацией?</li><li>Почему <code>range(2, 6)</code> не содержит 6?</li><li>Что произойдёт, если состояние в <code>while</code> не меняется?</li><li>Чем отличаются <code>break</code> и <code>continue</code>?</li></ol>
+            <p>Если ответ пока не получается, вернись к соответствующей главе и проследи пример ещё раз.</p>
+          </details>
+          <button type="button" class="cta" id="to-top">Вернуться в начало ↑</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
